@@ -886,42 +886,60 @@ textarea:focus-visible {
 }
 
 /* Booking Form */
+.cm-book-sec {
+  padding: clamp(24px, 3.2vw, 42px) 0 clamp(44px, 5vw, 68px);
+}
+
+.cm-h1--book {
+  font-size: clamp(32px, 3.8vw, 48px);
+}
+
 .cm-book-grid {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 32px clamp(32px, 5vw, 72px);
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: 28px clamp(28px, 4vw, 56px);
   align-items: start;
 }
 
 .cm-form-panel {
-  padding: clamp(24px, 3.2vw, 36px);
+  padding: clamp(20px, 2.5vw, 28px);
   border-radius: 22px;
   background: var(--cm-surface);
   border: 1px solid var(--cm-line);
 }
 
+.cm-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.cm-field-row--date {
+  grid-template-columns: 0.75fr 1.25fr;
+}
+
 .cm-field {
-  margin-bottom: 18px;
+  margin-bottom: 12px;
 }
 
 .cm-label {
   display: block;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 500;
   color: var(--cm-fg);
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .cm-input,
 .cm-select,
 .cm-textarea {
   width: 100%;
-  padding: 12px 14px;
+  padding: 9px 12px;
   border-radius: 10px;
   background: var(--cm-bg);
   border: 1px solid var(--cm-line);
   color: var(--cm-fg);
-  font-size: 14.5px;
+  font-size: 14px;
   transition: border-color 0.2s ease;
 }
 
@@ -940,16 +958,16 @@ textarea:focus-visible {
 .cm-slot-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: 6px;
 }
 
 .cm-slot {
-  padding: 10px 8px;
-  border-radius: 10px;
+  padding: 8px 6px;
+  border-radius: 8px;
   border: 1px solid var(--cm-line);
   background: var(--cm-bg);
   color: var(--cm-fg-soft);
-  font-size: 13px;
+  font-size: 12px;
   text-align: center;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
@@ -961,7 +979,8 @@ textarea:focus-visible {
 }
 
 .cm-error {
-  margin-top: 10px;
+  margin-top: 8px;
+  margin-bottom: 8px;
   font-size: 13px;
   color: var(--cm-error);
 }
@@ -973,13 +992,17 @@ textarea:focus-visible {
   border: 1px solid var(--cm-red);
 }
 
-@media (max-width: 860px) {
+@media (max-width: 900px) {
   .cm-book-grid {
     grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 600px) {
+  .cm-field-row,
+  .cm-field-row--date {
+    grid-template-columns: 1fr;
+  }
   .cm-slot-grid {
     grid-template-columns: 1fr 1fr;
   }
