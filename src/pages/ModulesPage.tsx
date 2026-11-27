@@ -32,7 +32,7 @@ export function ModulesPage({ onNavigate }: ModulesPageProps) {
               <article key={mod.id} className="cm-row-item">
                 <div>
                   <h3>{mod.title}</h3>
-                  <p style={{ marginTop: "8px", color: "#e5e5ce" }}>{mod.systemName}</p>
+                  <p className="cm-row-accent">{mod.systemName}</p>
                 </div>
                 <div>
                   <p>{mod.description}</p>

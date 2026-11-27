@@ -1,7 +1,9 @@
 import * as React from "react"
 import {
   CAMPHOR_MEADOW,
+  CAMPHOR_MEADOW_LIGHT,
   CAMPHOR_PANEL_MEADOW,
+  CAMPHOR_PANEL_MEADOW_LIGHT,
   CARD_LAYER,
   CTA_LAYERS,
   Coneflower,
@@ -13,10 +15,13 @@ import {
 import { FAQ_ITEMS, MODULE_CATEGORIES, type PageRoute } from "../data/camphorData"
 
 type LandingPageProps = {
+  theme: "dark" | "light"
   onNavigate: (route: PageRoute) => void
 }
 
-export function LandingPage({ onNavigate }: LandingPageProps) {
+export function LandingPage({ theme, onNavigate }: LandingPageProps) {
+  const meadowColors = theme === "light" ? CAMPHOR_MEADOW_LIGHT : CAMPHOR_MEADOW
+  const panelMeadowColors = theme === "light" ? CAMPHOR_PANEL_MEADOW_LIGHT : CAMPHOR_PANEL_MEADOW
   const stageRef = React.useRef<HTMLDivElement | null>(null)
   const [activeTab, setActiveTab] = React.useState(0)
   const [faqOpen, setFaqOpen] = React.useState<number | null>(0)
@@ -49,9 +54,9 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
             onPointerMove={onHeroMove}
             onPointerLeave={onHeroLeave}
           >
-            <MeadowCanvas className="cm-layer cm-l0" layer={HERO_LAYERS[0]} seed={11} colors={CAMPHOR_MEADOW} />
-            <MeadowCanvas className="cm-layer cm-l1" layer={HERO_LAYERS[1]} seed={23} colors={CAMPHOR_MEADOW} />
-            <MeadowCanvas className="cm-layer cm-l2" layer={HERO_LAYERS[2]} seed={37} colors={CAMPHOR_MEADOW} />
+            <MeadowCanvas className="cm-layer cm-l0" layer={HERO_LAYERS[0]} seed={11} colors={meadowColors} />
+            <MeadowCanvas className="cm-layer cm-l1" layer={HERO_LAYERS[1]} seed={23} colors={meadowColors} />
+            <MeadowCanvas className="cm-layer cm-l2" layer={HERO_LAYERS[2]} seed={37} colors={meadowColors} />
             <div className="cm-herocopy">
               <h1 className="cm-h1">Execution first consulting for MSMEs and SMBs</h1>
               <button
@@ -104,7 +109,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
               className="cm-cardmeadow"
               layer={CARD_LAYER}
               seed={41}
-              colors={CAMPHOR_PANEL_MEADOW}
+              colors={panelMeadowColors}
             />
             <p>
               Every engagement starts on the floor with a fixed-fee audit before any module is configured or deployed.
@@ -171,12 +176,12 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
               </a>
             </div>
             <div className="cm-artbox">
-              <ModuleIllustration kind={currentModule.id} />
+              <ModuleIllustration kind={currentModule.id} theme={theme} />
               <MeadowCanvas
                 className="cm-artmeadow"
                 layer={ART_LAYER}
                 seed={61 + activeTab}
-                colors={CAMPHOR_PANEL_MEADOW}
+                colors={panelMeadowColors}
               />
             </div>
           </article>
@@ -227,9 +232,9 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
       <section className="cm-sec cm-sec--tight" aria-label="Book a consultation">
         <div className="cm-wrap">
           <div className="cm-joinbox">
-            <MeadowCanvas className="cm-layer" layer={CTA_LAYERS[0]} seed={71} colors={CAMPHOR_MEADOW} />
-            <MeadowCanvas className="cm-layer" layer={CTA_LAYERS[1]} seed={83} colors={CAMPHOR_MEADOW} />
-            <MeadowCanvas className="cm-layer" layer={CTA_LAYERS[2]} seed={97} colors={CAMPHOR_MEADOW} />
+            <MeadowCanvas className="cm-layer" layer={CTA_LAYERS[0]} seed={71} colors={meadowColors} />
+            <MeadowCanvas className="cm-layer" layer={CTA_LAYERS[1]} seed={83} colors={meadowColors} />
+            <MeadowCanvas className="cm-layer" layer={CTA_LAYERS[2]} seed={97} colors={meadowColors} />
             <div className="cm-joincopy">
               <h2 className="cm-h2">Start with a 30-minute walkthrough</h2>
               <p>

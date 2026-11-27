@@ -1,15 +1,48 @@
 :root {
   --cm-black: #171719;
-  --cm-surface: #1e1e21;
-  --cm-surface-2: #242428;
   --cm-yellow: #e5e5ce;
-  --cm-yellow-soft: rgba(229, 229, 206, 0.74);
-  --cm-yellow-faint: rgba(229, 229, 206, 0.5);
-  --cm-line: rgba(229, 229, 206, 0.14);
   --cm-red: #9d1c2d;
   --cm-red-hover: #b32235;
-  --cm-red-deep: #460b13;
+
+  --cm-bg: #171719;
+  --cm-surface: #1e1e21;
+  --cm-surface-2: #242428;
+  --cm-fg: #e5e5ce;
+  --cm-fg-soft: rgba(229, 229, 206, 0.74);
+  --cm-fg-faint: rgba(229, 229, 206, 0.52);
+  --cm-line: rgba(229, 229, 206, 0.14);
+  --cm-nav-bg: rgba(23, 23, 25, 0.88);
+  --cm-hero-grad: linear-gradient(180deg, #171719 0%, #1c1618 46%, #241418 100%);
+  --cm-bloom-grad: linear-gradient(160deg, #1d1d20 0%, #2b1318 100%);
+  --cm-cta-grad: linear-gradient(180deg, #171719 0%, #221216 100%);
+  --cm-watermark: rgba(229, 229, 206, 0.22);
+  --cm-on-red: #e5e5ce;
+  --cm-btn-sec-bg: #e5e5ce;
+  --cm-btn-sec-fg: #171719;
+  --cm-btn-sec-hover: #f0f0dc;
+  --cm-error: #e87a88;
+
   --cm-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+:root[data-theme="light"] {
+  --cm-bg: #e5e5ce;
+  --cm-surface: #dadac2;
+  --cm-surface-2: #cfcfb5;
+  --cm-fg: #171719;
+  --cm-fg-soft: rgba(23, 23, 25, 0.78);
+  --cm-fg-faint: rgba(23, 23, 25, 0.56);
+  --cm-line: rgba(23, 23, 25, 0.16);
+  --cm-nav-bg: rgba(229, 229, 206, 0.88);
+  --cm-hero-grad: linear-gradient(180deg, #e5e5ce 0%, #ddd9c0 48%, #d2c7ae 100%);
+  --cm-bloom-grad: linear-gradient(160deg, #dadac2 0%, #cfc6b2 100%);
+  --cm-cta-grad: linear-gradient(180deg, #e5e5ce 0%, #d8d1b8 100%);
+  --cm-watermark: rgba(23, 23, 25, 0.16);
+  --cm-on-red: #e5e5ce;
+  --cm-btn-sec-bg: #171719;
+  --cm-btn-sec-fg: #e5e5ce;
+  --cm-btn-sec-hover: #26262a;
+  --cm-error: #9d1c2d;
 }
 
 *,
@@ -19,19 +52,21 @@
 }
 
 html {
-  background: var(--cm-black);
-  color: var(--cm-yellow);
+  background: var(--cm-bg);
+  color: var(--cm-fg);
   font-family: var(--cm-sans);
   -webkit-font-smoothing: antialiased;
   scroll-behavior: smooth;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 body {
   margin: 0;
-  background: var(--cm-black);
-  color: var(--cm-yellow);
+  background: var(--cm-bg);
+  color: var(--cm-fg);
   line-height: 1.55;
   overflow-x: clip;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 h1, h2, h3, h4, p, ul, ol, li, dl, dd {
@@ -93,7 +128,7 @@ textarea:focus-visible {
   font-size: clamp(36px, 5.4vw, 68px);
   line-height: 1.03;
   letter-spacing: -0.04em;
-  color: var(--cm-yellow);
+  color: var(--cm-fg);
   text-wrap: balance;
 }
 
@@ -102,7 +137,7 @@ textarea:focus-visible {
   font-size: clamp(28px, 4vw, 48px);
   line-height: 1.06;
   letter-spacing: -0.035em;
-  color: var(--cm-yellow);
+  color: var(--cm-fg);
   text-wrap: balance;
 }
 
@@ -111,13 +146,13 @@ textarea:focus-visible {
   font-size: clamp(19px, 1.8vw, 24px);
   line-height: 1.22;
   letter-spacing: -0.02em;
-  color: var(--cm-yellow);
+  color: var(--cm-fg);
 }
 
 .cm-body {
   font-size: clamp(15px, 1.2vw, 17px);
   line-height: 1.6;
-  color: var(--cm-yellow-soft);
+  color: var(--cm-fg-soft);
   max-width: 44ch;
 }
 
@@ -129,7 +164,7 @@ textarea:focus-visible {
   padding: 0 24px;
   border-radius: 999px;
   background: var(--cm-red);
-  color: var(--cm-yellow);
+  color: var(--cm-on-red);
   font-size: 14px;
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -147,23 +182,23 @@ textarea:focus-visible {
 }
 
 .cm-btn--secondary {
-  background: var(--cm-yellow);
-  color: var(--cm-black);
+  background: var(--cm-btn-sec-bg);
+  color: var(--cm-btn-sec-fg);
 }
 
 .cm-btn--secondary:hover {
-  background: #f0f0dc;
+  background: var(--cm-btn-sec-hover);
 }
 
 .cm-btn--outline {
   background: transparent;
-  color: var(--cm-yellow);
+  color: var(--cm-fg);
   border: 1px solid var(--cm-line);
 }
 
 .cm-btn--outline:hover {
   background: var(--cm-surface);
-  border-color: var(--cm-yellow-soft);
+  border-color: var(--cm-fg-soft);
 }
 
 .cm-btn--lg {
@@ -178,10 +213,10 @@ textarea:focus-visible {
   top: 0;
   z-index: 50;
   padding: 12px 0;
-  background: rgba(23, 23, 25, 0.88);
+  background: var(--cm-nav-bg);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid transparent;
-  transition: border-color 0.25s ease;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
 }
 
 .cm-nav[data-scrolled="true"] {
@@ -200,7 +235,7 @@ textarea:focus-visible {
   font-size: 19px;
   font-weight: 600;
   letter-spacing: -0.03em;
-  color: var(--cm-yellow);
+  color: var(--cm-fg);
 }
 
 .cm-links {
@@ -213,13 +248,13 @@ textarea:focus-visible {
   padding: 8px 14px;
   border-radius: 999px;
   font-size: 13.5px;
-  color: var(--cm-yellow-soft);
+  color: var(--cm-fg-soft);
   transition: color 0.2s ease, background-color 0.2s ease;
 }
 
 .cm-link:hover,
 .cm-link[aria-current="page"] {
-  color: var(--cm-yellow);
+  color: var(--cm-fg);
   background: var(--cm-surface);
 }
 
@@ -231,13 +266,30 @@ textarea:focus-visible {
   justify-self: end;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .cm-navend .cm-btn {
   height: 38px;
   padding: 0 18px;
   font-size: 13px;
+}
+
+.cm-theme-toggle {
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--cm-line);
+  background: var(--cm-surface);
+  color: var(--cm-fg);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.cm-theme-toggle:hover {
+  border-color: var(--cm-fg-soft);
 }
 
 .cm-menu {
@@ -248,7 +300,7 @@ textarea:focus-visible {
   align-items: center;
   justify-content: center;
   background: var(--cm-surface);
-  color: var(--cm-yellow);
+  color: var(--cm-fg);
 }
 
 .cm-menu span {
@@ -282,6 +334,9 @@ textarea:focus-visible {
   .cm-links {
     display: none;
   }
+  .cm-theme-toggle--desktop {
+    display: none;
+  }
   .cm-menu {
     display: inline-flex;
     flex-direction: column;
@@ -295,20 +350,22 @@ textarea:focus-visible {
     transition: max-height 0.35s ease, opacity 0.25s ease, padding 0.25s ease;
   }
   .cm-drawer[data-open="true"] {
-    max-height: 340px;
+    max-height: 380px;
     opacity: 1;
     padding: 12px 0 8px;
   }
-  .cm-drawer a {
+  .cm-drawer a,
+  .cm-drawer button {
     padding: 12px 14px;
     border-radius: 10px;
     font-size: 15px;
-    color: var(--cm-yellow-soft);
+    color: var(--cm-fg-soft);
   }
   .cm-drawer a:hover,
-  .cm-drawer a[aria-current="page"] {
+  .cm-drawer a[aria-current="page"],
+  .cm-drawer button:hover {
     background: var(--cm-surface);
-    color: var(--cm-yellow);
+    color: var(--cm-fg);
   }
 }
 
@@ -325,7 +382,7 @@ textarea:focus-visible {
   height: clamp(500px, 50vw, 660px);
   border-radius: clamp(18px, 2vw, 26px);
   overflow: hidden;
-  background: linear-gradient(180deg, #171719 0%, #1c1618 46%, #241418 100%);
+  background: var(--cm-hero-grad);
   border: 1px solid var(--cm-line);
   isolation: isolate;
 }
@@ -401,7 +458,7 @@ textarea:focus-visible {
   font-size: clamp(18px, 1.75vw, 23px);
   line-height: 1.4;
   letter-spacing: -0.015em;
-  color: var(--cm-yellow);
+  color: var(--cm-fg);
   padding-top: 4px;
 }
 
@@ -411,7 +468,7 @@ textarea:focus-visible {
   }
 }
 
-/* Offer Section (Asymmetric Bloom Feature + Open Rows) */
+/* Offer Section */
 .cm-offer-grid {
   display: grid;
   grid-template-columns: 1.15fr 1fr;
@@ -428,7 +485,7 @@ textarea:focus-visible {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background: linear-gradient(160deg, #1d1d20 0%, #2b1318 100%);
+  background: var(--cm-bloom-grad);
   border: 1px solid var(--cm-line);
   isolation: isolate;
 }
@@ -444,7 +501,7 @@ textarea:focus-visible {
   z-index: 2;
   max-width: 28ch;
   font-size: 14px;
-  color: var(--cm-yellow-soft);
+  color: var(--cm-fg-soft);
 }
 
 .cm-flower {
@@ -482,14 +539,14 @@ textarea:focus-visible {
 .cm-offer-item h3 {
   font-size: 20px;
   font-weight: 500;
-  color: var(--cm-yellow);
+  color: var(--cm-fg);
   margin-bottom: 8px;
 }
 
 .cm-offer-item p {
   font-size: 14.5px;
   line-height: 1.6;
-  color: var(--cm-yellow-soft);
+  color: var(--cm-fg-soft);
 }
 
 @media (max-width: 860px) {
@@ -520,16 +577,16 @@ textarea:focus-visible {
   justify-content: space-between;
   padding: 18px 4px;
   border-bottom: 1px solid var(--cm-line);
-  color: var(--cm-yellow-faint);
+  color: var(--cm-fg-faint);
   transition: color 0.25s ease, padding-left 0.25s ease;
 }
 
 .cm-tab:hover {
-  color: var(--cm-yellow);
+  color: var(--cm-fg);
 }
 
 .cm-tab[aria-selected="true"] {
-  color: var(--cm-yellow);
+  color: var(--cm-fg);
   padding-left: 10px;
 }
 
@@ -575,14 +632,14 @@ textarea:focus-visible {
 .cm-panel-copy h3 {
   font-size: clamp(22px, 2vw, 28px);
   font-weight: 500;
-  color: var(--cm-yellow);
+  color: var(--cm-fg);
 }
 
 .cm-panel-copy p {
   margin-top: 12px;
   font-size: 14.5px;
   line-height: 1.6;
-  color: var(--cm-yellow-soft);
+  color: var(--cm-fg-soft);
   max-width: 38ch;
 }
 
@@ -591,7 +648,7 @@ textarea:focus-visible {
   margin-top: 16px;
   font-size: 13.5px;
   font-weight: 500;
-  color: var(--cm-yellow);
+  color: var(--cm-fg);
   text-decoration: underline;
   text-underline-offset: 4px;
   text-decoration-color: var(--cm-red);
@@ -655,7 +712,7 @@ textarea:focus-visible {
   font-size: clamp(15.5px, 1.3vw, 18px);
   font-weight: 500;
   letter-spacing: -0.015em;
-  color: var(--cm-yellow);
+  color: var(--cm-fg);
 }
 
 .cm-plus {
@@ -666,7 +723,7 @@ textarea:focus-visible {
   border-radius: 50%;
   background: var(--cm-surface);
   border: 1px solid var(--cm-line);
-  transition: background-color 0.25s ease, border-color 0.25s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 }
 
 .cm-plus::before,
@@ -689,6 +746,7 @@ textarea:focus-visible {
 .cm-q[aria-expanded="true"] .cm-plus {
   background: var(--cm-red);
   border-color: var(--cm-red);
+  color: var(--cm-on-red);
 }
 
 .cm-q[aria-expanded="true"] .cm-plus::after {
@@ -713,7 +771,7 @@ textarea:focus-visible {
   padding: 0 42px 20px 2px;
   font-size: 14.5px;
   line-height: 1.65;
-  color: var(--cm-yellow-soft);
+  color: var(--cm-fg-soft);
 }
 
 @media (max-width: 860px) {
@@ -729,7 +787,7 @@ textarea:focus-visible {
   border-radius: 24px;
   overflow: hidden;
   border: 1px solid var(--cm-line);
-  background: linear-gradient(180deg, #171719 0%, #221216 100%);
+  background: var(--cm-cta-grad);
   isolation: isolate;
 }
 
@@ -747,14 +805,14 @@ textarea:focus-visible {
   margin-top: 14px;
   max-width: 38ch;
   font-size: 15px;
-  color: var(--cm-yellow-soft);
+  color: var(--cm-fg-soft);
 }
 
 .cm-joincopy .cm-btn {
   margin-top: 24px;
 }
 
-/* Inner Pages (Process, Modules, Proof, Book) */
+/* Inner Pages */
 .cm-page-head {
   padding: clamp(44px, 6vw, 84px) 0 clamp(28px, 3.5vw, 44px);
   border-bottom: 1px solid var(--cm-line);
@@ -784,13 +842,18 @@ textarea:focus-visible {
 .cm-row-item h3 {
   font-size: clamp(20px, 2vw, 26px);
   font-weight: 500;
-  color: var(--cm-yellow);
+  color: var(--cm-fg);
 }
 
 .cm-row-item p {
   font-size: 15px;
   line-height: 1.65;
-  color: var(--cm-yellow-soft);
+  color: var(--cm-fg-soft);
+}
+
+.cm-row-accent {
+  margin-top: 8px;
+  color: var(--cm-fg);
 }
 
 .cm-bullets {
@@ -801,7 +864,7 @@ textarea:focus-visible {
 
 .cm-bullets li {
   font-size: 14.5px;
-  color: var(--cm-yellow-soft);
+  color: var(--cm-fg-soft);
   padding-left: 16px;
   position: relative;
 }
@@ -845,7 +908,7 @@ textarea:focus-visible {
   display: block;
   font-size: 13px;
   font-weight: 500;
-  color: var(--cm-yellow);
+  color: var(--cm-fg);
   margin-bottom: 8px;
 }
 
@@ -855,16 +918,16 @@ textarea:focus-visible {
   width: 100%;
   padding: 12px 14px;
   border-radius: 10px;
-  background: var(--cm-black);
+  background: var(--cm-bg);
   border: 1px solid var(--cm-line);
-  color: var(--cm-yellow);
+  color: var(--cm-fg);
   font-size: 14.5px;
   transition: border-color 0.2s ease;
 }
 
 .cm-input::placeholder,
 .cm-textarea::placeholder {
-  color: var(--cm-yellow-faint);
+  color: var(--cm-fg-faint);
 }
 
 .cm-input:focus,
@@ -884,8 +947,8 @@ textarea:focus-visible {
   padding: 10px 8px;
   border-radius: 10px;
   border: 1px solid var(--cm-line);
-  background: var(--cm-black);
-  color: var(--cm-yellow-soft);
+  background: var(--cm-bg);
+  color: var(--cm-fg-soft);
   font-size: 13px;
   text-align: center;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
@@ -894,19 +957,19 @@ textarea:focus-visible {
 .cm-slot[aria-pressed="true"] {
   background: var(--cm-red);
   border-color: var(--cm-red);
-  color: var(--cm-yellow);
+  color: var(--cm-on-red);
 }
 
 .cm-error {
   margin-top: 10px;
   font-size: 13px;
-  color: #e87a88;
+  color: var(--cm-error);
 }
 
 .cm-confirm {
   padding: 28px;
   border-radius: 16px;
-  background: var(--cm-black);
+  background: var(--cm-bg);
   border: 1px solid var(--cm-red);
 }
 
@@ -939,13 +1002,13 @@ textarea:focus-visible {
   max-width: 28ch;
   font-size: 13.5px;
   line-height: 1.6;
-  color: var(--cm-yellow-soft);
+  color: var(--cm-fg-soft);
 }
 
 .cm-col h4 {
   font-size: 12.5px;
   font-weight: 500;
-  color: var(--cm-yellow-faint);
+  color: var(--cm-fg-faint);
 }
 
 .cm-col ul {
@@ -957,13 +1020,13 @@ textarea:focus-visible {
 .cm-col a,
 .cm-col button {
   font-size: 14px;
-  color: var(--cm-yellow-soft);
+  color: var(--cm-fg-soft);
   transition: color 0.2s ease;
 }
 
 .cm-col a:hover,
 .cm-col button:hover {
-  color: var(--cm-yellow);
+  color: var(--cm-fg);
 }
 
 .cm-word {
@@ -974,7 +1037,7 @@ textarea:focus-visible {
   letter-spacing: -0.055em;
   text-align: center;
   color: transparent;
-  background: linear-gradient(180deg, rgba(229, 229, 206, 0.22) 0%, transparent 95%);
+  background: linear-gradient(180deg, var(--cm-watermark) 0%, transparent 95%);
   -webkit-background-clip: text;
   background-clip: text;
   user-select: none;
@@ -989,7 +1052,7 @@ textarea:focus-visible {
   padding-top: 18px;
   border-top: 1px solid var(--cm-line);
   font-size: 12.5px;
-  color: var(--cm-yellow-faint);
+  color: var(--cm-fg-faint);
 }
 
 @media (max-width: 720px) {

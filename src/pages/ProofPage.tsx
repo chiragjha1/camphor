@@ -35,7 +35,7 @@ export function ProofPage({ onNavigate }: ProofPageProps) {
                 </div>
                 <div>
                   <p>{sys.problem}</p>
-                  <p style={{ marginTop: "14px", color: "#e5e5ce" }}>{sys.solution}</p>
+                  <p style={{ marginTop: "14px", color: "var(--cm-fg)" }}>{sys.solution}</p>
                 </div>
               </article>
             ))}

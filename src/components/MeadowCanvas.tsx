@@ -62,10 +62,22 @@ export const CAMPHOR_MEADOW: MeadowColors = {
   straw: ["#e5e5ce", "#7c7b6a"],
 }
 
+export const CAMPHOR_MEADOW_LIGHT: MeadowColors = {
+  flowers: ["#171719", "#4a0b13", "#9d1c2d", "#b83645", "#c8bea0", "#e5e5ce"],
+  sky: "#e5e5ce",
+  straw: ["#171719", "#6e6d5d"],
+}
+
 export const CAMPHOR_PANEL_MEADOW: MeadowColors = {
   flowers: ["#2c080d", "#5e111b", "#9d1c2d", "#c63d4a", "#d6cfaf", "#e5e5ce"],
   sky: "#1e1e21",
   straw: ["#e5e5ce", "#7c7b6a"],
+}
+
+export const CAMPHOR_PANEL_MEADOW_LIGHT: MeadowColors = {
+  flowers: ["#171719", "#4a0b13", "#9d1c2d", "#b83645", "#c8bea0", "#e5e5ce"],
+  sky: "#dadac2",
+  straw: ["#171719", "#6e6d5d"],
 }
 
 export const HERO_LAYERS: MeadowLayer[] = [
@@ -670,8 +682,18 @@ export function Coneflower({ className = "" }: { className?: string }) {
   )
 }
 
-export function ModuleIllustration({ kind }: { kind: "cash" | "inventory" | "sales" | "data" }) {
-  const c = ["#e5e5ce", "#b7b7a1", "#6b222c", "#9d1c2d"]
+export function ModuleIllustration({
+  kind,
+  theme = "dark",
+}: {
+  kind: "cash" | "inventory" | "sales" | "data"
+  theme?: "dark" | "light"
+}) {
+  const c =
+    theme === "light"
+      ? ["#171719", "#4a4a44", "#701420", "#9d1c2d"]
+      : ["#e5e5ce", "#b7b7a1", "#6b222c", "#9d1c2d"]
+  const line = theme === "light" ? "#e5e5ce" : "#171719"
 
   if (kind === "inventory") {
     const cube = (x: number, y: number, s: number, key: string) => {
@@ -699,8 +721,8 @@ export function ModuleIllustration({ kind }: { kind: "cash" | "inventory" | "sal
         <rect x="74" y="42" width="136" height="170" rx="14" fill={c[1]} />
         <rect x="114" y="28" width="136" height="170" rx="14" fill={c[0]} />
         <rect x="134" y="50" width="96" height="68" rx="8" fill={c[3]} />
-        <rect x="134" y="132" width="76" height="10" rx="5" fill="#171719" opacity="0.55" />
-        <rect x="134" y="152" width="54" height="10" rx="5" fill="#171719" opacity="0.35" />
+        <rect x="134" y="132" width="76" height="10" rx="5" fill={line} opacity="0.55" />
+        <rect x="134" y="152" width="54" height="10" rx="5" fill={line} opacity="0.35" />
       </svg>
     )
   }

@@ -3,10 +3,12 @@ import { NAV_ITEMS, type PageRoute } from "../data/camphorData"
 
 type HeaderProps = {
   route: PageRoute
+  theme: "dark" | "light"
+  onToggleTheme: () => void
   onNavigate: (route: PageRoute) => void
 }
 
-export function Header({ route, onNavigate }: HeaderProps) {
+export function Header({ route, theme, onToggleTheme, onNavigate }: HeaderProps) {
   const [scrolled, setScrolled] = React.useState(false)
   const [menuOpen, setMenuOpen] = React.useState(false)
 
@@ -22,6 +24,8 @@ export function Header({ route, onNavigate }: HeaderProps) {
     setMenuOpen(false)
     onNavigate(target)
   }
+
+  const nextThemeLabel = theme === "dark" ? "Light mode" : "Dark mode"
 
   return (
     <header className="cm-nav" data-scrolled={scrolled || menuOpen ? "true" : "false"}>
@@ -44,6 +48,14 @@ export function Header({ route, onNavigate }: HeaderProps) {
             ))}
           </nav>
           <div className="cm-navend">
+            <button
+              type="button"
+              className="cm-theme-toggle cm-theme-toggle--desktop"
+              aria-label={"Switch to " + nextThemeLabel.toLowerCase()}
+              onClick={onToggleTheme}
+            >
+              {nextThemeLabel}
+            </button>
             <a href="#/book" className="cm-btn" onClick={(e) => go(e, "/book")}>
               Book a free 1-1 call
             </a>
@@ -79,6 +91,16 @@ export function Header({ route, onNavigate }: HeaderProps) {
           >
             Book a free 1-1 call
           </a>
+          <button
+            type="button"
+            tabIndex={menuOpen ? 0 : -1}
+            onClick={() => {
+              onToggleTheme()
+              setMenuOpen(false)
+            }}
+          >
+            Switch to {nextThemeLabel.toLowerCase()}
+          </button>
         </nav>
       </div>
     </header>
