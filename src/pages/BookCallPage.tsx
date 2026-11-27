@@ -8,7 +8,6 @@ export function BookCallPage() {
   const [focus, setFocus] = React.useState("Cash and reconciliation")
   const [preferredDay, setPreferredDay] = React.useState("")
   const [slot, setSlot] = React.useState(CALL_SLOTS[0])
-  const [notes, setNotes] = React.useState("")
   const [error, setError] = React.useState("")
   const [submitted, setSubmitted] = React.useState(false)
 
@@ -27,18 +26,12 @@ export function BookCallPage() {
       <section className="cm-book-sec">
         <div className="cm-wrap cm-book-grid">
           <div className="cm-book-intro">
-            <h1 className="cm-h1 cm-h1--book">Book a free 1-1 operations call</h1>
-            <p className="cm-body" style={{ marginTop: "14px" }}>
+            <h1 className="cm-h1 cm-h1--book">
+              Book a free <span className="cm-nowrap">1-1</span> call
+            </h1>
+            <p className="cm-body" style={{ marginTop: "18px" }}>
               Speak directly with a forward deployed engineer about where cash, stock, or enquiries are leaking in your business.
             </p>
-            <h2 className="cm-h3" style={{ marginTop: "28px" }}>
-              What we cover in 30 minutes
-            </h2>
-            <ul className="cm-bullets" style={{ marginTop: "14px" }}>
-              <li>Walk through your current floor, warehouse, and office workflows.</li>
-              <li>Identify where WhatsApp, paper, or memory creates financial leakage.</li>
-              <li>Decide whether a fixed-fee on-site audit is the right next step.</li>
-            </ul>
           </div>
 
           <div className="cm-form-panel">
@@ -57,7 +50,6 @@ export function BookCallPage() {
                       setName("")
                       setCompany("")
                       setContact("")
-                      setNotes("")
                     }}
                   >
                     Book another call
@@ -83,7 +75,7 @@ export function BookCallPage() {
 
                   <div className="cm-field">
                     <label htmlFor="cm-company" className="cm-label">
-                      Business or company name
+                      Company name
                     </label>
                     <input
                       id="cm-company"
@@ -96,41 +88,21 @@ export function BookCallPage() {
                   </div>
                 </div>
 
-                <div className="cm-field-row">
-                  <div className="cm-field">
-                    <label htmlFor="cm-contact" className="cm-label">
-                      Phone or email address
-                    </label>
-                    <input
-                      id="cm-contact"
-                      type="text"
-                      className="cm-input"
-                      placeholder="+91 98XXX XXXXX or founder@company.com"
-                      value={contact}
-                      onChange={(e) => setContact(e.target.value)}
-                    />
-                  </div>
-
-                  <div className="cm-field">
-                    <label htmlFor="cm-focus" className="cm-label">
-                      Primary bottleneck
-                    </label>
-                    <select
-                      id="cm-focus"
-                      className="cm-select"
-                      value={focus}
-                      onChange={(e) => setFocus(e.target.value)}
-                    >
-                      <option value="Cash and reconciliation">Cash and reconciliation</option>
-                      <option value="Inventory and warehouse">Inventory and warehouse</option>
-                      <option value="Sales and customer ops">Sales and customer ops</option>
-                      <option value="Data and decision intelligence">Data and decision intelligence</option>
-                      <option value="Full operations audit">Full operations audit</option>
-                    </select>
-                  </div>
+                <div className="cm-field">
+                  <label htmlFor="cm-contact" className="cm-label">
+                    Phone or email
+                  </label>
+                  <input
+                    id="cm-contact"
+                    type="text"
+                    className="cm-input"
+                    placeholder="+91 98XXX XXXXX or founder@company.com"
+                    value={contact}
+                    onChange={(e) => setContact(e.target.value)}
+                  />
                 </div>
 
-                <div className="cm-field-row cm-field-row--date">
+                <div className="cm-field-row">
                   <div className="cm-field">
                     <label htmlFor="cm-day" className="cm-label">
                       Preferred date
@@ -145,40 +117,45 @@ export function BookCallPage() {
                   </div>
 
                   <div className="cm-field">
-                    <span className="cm-label">Preferred time slot</span>
-                    <div className="cm-slot-grid" role="group" aria-label="Time slots">
+                    <label htmlFor="cm-slot" className="cm-label">
+                      Preferred time
+                    </label>
+                    <select
+                      id="cm-slot"
+                      className="cm-select"
+                      value={slot}
+                      onChange={(e) => setSlot(e.target.value)}
+                    >
                       {CALL_SLOTS.map((s) => (
-                        <button
-                          key={s}
-                          type="button"
-                          className="cm-slot"
-                          aria-pressed={slot === s}
-                          onClick={() => setSlot(s)}
-                        >
+                        <option key={s} value={s}>
                           {s}
-                        </button>
+                        </option>
                       ))}
-                    </div>
+                    </select>
                   </div>
                 </div>
 
                 <div className="cm-field">
-                  <label htmlFor="cm-notes" className="cm-label">
-                    Context before the call
+                  <label htmlFor="cm-focus" className="cm-label">
+                    Primary focus
                   </label>
-                  <textarea
-                    id="cm-notes"
-                    rows={2}
-                    className="cm-textarea"
-                    placeholder="Number of factories, warehouses, or where WhatsApp is causing delays"
-                    value={notes}
-                    onChange={(e) => setNotes(e.target.value)}
-                  />
+                  <select
+                    id="cm-focus"
+                    className="cm-select"
+                    value={focus}
+                    onChange={(e) => setFocus(e.target.value)}
+                  >
+                    <option value="Cash and reconciliation">Cash and reconciliation</option>
+                    <option value="Inventory and warehouse">Inventory and warehouse</option>
+                    <option value="Sales and customer ops">Sales and customer ops</option>
+                    <option value="Data and decision intelligence">Data and decision intelligence</option>
+                    <option value="Full operations audit">Full operations audit</option>
+                  </select>
                 </div>
 
                 {error ? <p className="cm-error">{error}</p> : null}
 
-                <button type="submit" className="cm-btn cm-btn--lg" style={{ width: "100%", marginTop: "4px" }}>
+                <button type="submit" className="cm-btn cm-btn--lg" style={{ width: "100%", marginTop: "8px" }}>
                   Confirm free 1-1 call
                 </button>
               </form>

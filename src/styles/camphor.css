@@ -887,22 +887,27 @@ textarea:focus-visible {
 
 /* Booking Form */
 .cm-book-sec {
-  padding: clamp(24px, 3.2vw, 42px) 0 clamp(44px, 5vw, 68px);
+  padding: clamp(36px, 5vw, 64px) 0 clamp(56px, 6vw, 84px);
+}
+
+.cm-nowrap {
+  white-space: nowrap;
 }
 
 .cm-h1--book {
-  font-size: clamp(32px, 3.8vw, 48px);
+  font-size: clamp(34px, 4.2vw, 52px);
+  max-width: 12ch;
 }
 
 .cm-book-grid {
   display: grid;
-  grid-template-columns: 0.78fr 1.22fr;
-  gap: 28px clamp(28px, 4vw, 56px);
-  align-items: start;
+  grid-template-columns: 0.82fr 1.18fr;
+  gap: 32px clamp(32px, 5vw, 72px);
+  align-items: center;
 }
 
 .cm-form-panel {
-  padding: clamp(20px, 2.5vw, 28px);
+  padding: clamp(24px, 3vw, 36px);
   border-radius: 22px;
   background: var(--cm-surface);
   border: 1px solid var(--cm-line);
@@ -911,35 +916,31 @@ textarea:focus-visible {
 .cm-field-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.cm-field-row--date {
-  grid-template-columns: 0.75fr 1.25fr;
+  gap: 16px;
 }
 
 .cm-field {
-  margin-bottom: 12px;
+  margin-bottom: 18px;
 }
 
 .cm-label {
   display: block;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--cm-fg);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .cm-input,
 .cm-select,
 .cm-textarea {
   width: 100%;
-  padding: 9px 12px;
+  padding: 12px 14px;
   border-radius: 10px;
   background: var(--cm-bg);
   border: 1px solid var(--cm-line);
   color: var(--cm-fg);
-  font-size: 14px;
+  font-size: 14.5px;
   transition: border-color 0.2s ease;
 }
 
@@ -955,32 +956,9 @@ textarea:focus-visible {
   border-color: var(--cm-red);
 }
 
-.cm-slot-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-}
-
-.cm-slot {
-  padding: 8px 6px;
-  border-radius: 8px;
-  border: 1px solid var(--cm-line);
-  background: var(--cm-bg);
-  color: var(--cm-fg-soft);
-  font-size: 12px;
-  text-align: center;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-.cm-slot[aria-pressed="true"] {
-  background: var(--cm-red);
-  border-color: var(--cm-red);
-  color: var(--cm-on-red);
-}
-
 .cm-error {
   margin-top: 8px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
   font-size: 13px;
   color: var(--cm-error);
 }
@@ -995,16 +973,14 @@ textarea:focus-visible {
 @media (max-width: 900px) {
   .cm-book-grid {
     grid-template-columns: 1fr;
+    align-items: start;
   }
 }
 
 @media (max-width: 600px) {
-  .cm-field-row,
-  .cm-field-row--date {
+  .cm-field-row {
     grid-template-columns: 1fr;
-  }
-  .cm-slot-grid {
-    grid-template-columns: 1fr 1fr;
+    gap: 0;
   }
 }
 
