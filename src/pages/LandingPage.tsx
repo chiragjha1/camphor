@@ -12,7 +12,11 @@ import {
   MeadowCanvas,
   ModuleIllustration,
 } from "../components/MeadowCanvas"
+import { CamphorPlume, SmokeCanvas } from "../components/SmokeCanvas"
 import { FAQ_ITEMS, MODULE_CATEGORIES, type PageRoute } from "../data/camphorData"
+
+// Switch to "meadow" anytime to roll back to the flower meadow visuals
+const HERO_VISUAL: "smoke" | "meadow" = "smoke"
 
 type LandingPageProps = {
   theme: "dark" | "light"
@@ -54,9 +58,15 @@ export function LandingPage({ theme, onNavigate }: LandingPageProps) {
             onPointerMove={onHeroMove}
             onPointerLeave={onHeroLeave}
           >
-            <MeadowCanvas className="cm-layer cm-l0" layer={HERO_LAYERS[0]} seed={11} colors={meadowColors} />
-            <MeadowCanvas className="cm-layer cm-l1" layer={HERO_LAYERS[1]} seed={23} colors={meadowColors} />
-            <MeadowCanvas className="cm-layer cm-l2" layer={HERO_LAYERS[2]} seed={37} colors={meadowColors} />
+            {HERO_VISUAL === "smoke" ? (
+              <SmokeCanvas className="cm-layer cm-l1" variant="hero" theme={theme} />
+            ) : (
+              <>
+                <MeadowCanvas className="cm-layer cm-l0" layer={HERO_LAYERS[0]} seed={11} colors={meadowColors} />
+                <MeadowCanvas className="cm-layer cm-l1" layer={HERO_LAYERS[1]} seed={23} colors={meadowColors} />
+                <MeadowCanvas className="cm-layer cm-l2" layer={HERO_LAYERS[2]} seed={37} colors={meadowColors} />
+              </>
+            )}
             <div className="cm-herocopy">
               <h1 className="cm-h1">Execution first consulting for MSMEs and SMBs</h1>
               <button
@@ -104,13 +114,22 @@ export function LandingPage({ theme, onNavigate }: LandingPageProps) {
         <div className="cm-wrap cm-offer-grid">
           <div className="cm-bloom-panel">
             <h3 className="cm-h3">A productised service, not a universal product</h3>
-            <Coneflower className="cm-flower" />
-            <MeadowCanvas
-              className="cm-cardmeadow"
-              layer={CARD_LAYER}
-              seed={41}
-              colors={panelMeadowColors}
-            />
+            {HERO_VISUAL === "smoke" ? (
+              <>
+                <CamphorPlume theme={theme} className="cm-flower" />
+                <SmokeCanvas className="cm-cardmeadow" variant="card" theme={theme} />
+              </>
+            ) : (
+              <>
+                <Coneflower className="cm-flower" />
+                <MeadowCanvas
+                  className="cm-cardmeadow"
+                  layer={CARD_LAYER}
+                  seed={41}
+                  colors={panelMeadowColors}
+                />
+              </>
+            )}
             <p>
               Every engagement starts on the floor with a fixed-fee audit before any module is configured or deployed.
             </p>
@@ -177,12 +196,16 @@ export function LandingPage({ theme, onNavigate }: LandingPageProps) {
             </div>
             <div className="cm-artbox">
               <ModuleIllustration kind={currentModule.id} theme={theme} />
-              <MeadowCanvas
-                className="cm-artmeadow"
-                layer={ART_LAYER}
-                seed={61 + activeTab}
-                colors={panelMeadowColors}
-              />
+              {HERO_VISUAL === "smoke" ? (
+                <SmokeCanvas className="cm-artmeadow" variant="panel" theme={theme} />
+              ) : (
+                <MeadowCanvas
+                  className="cm-artmeadow"
+                  layer={ART_LAYER}
+                  seed={61 + activeTab}
+                  colors={panelMeadowColors}
+                />
+              )}
             </div>
           </article>
         </div>
@@ -232,9 +255,15 @@ export function LandingPage({ theme, onNavigate }: LandingPageProps) {
       <section className="cm-sec cm-sec--tight" aria-label="Book a consultation">
         <div className="cm-wrap">
           <div className="cm-joinbox">
-            <MeadowCanvas className="cm-layer" layer={CTA_LAYERS[0]} seed={71} colors={meadowColors} />
-            <MeadowCanvas className="cm-layer" layer={CTA_LAYERS[1]} seed={83} colors={meadowColors} />
-            <MeadowCanvas className="cm-layer" layer={CTA_LAYERS[2]} seed={97} colors={meadowColors} />
+            {HERO_VISUAL === "smoke" ? (
+              <SmokeCanvas className="cm-layer" variant="cta" theme={theme} />
+            ) : (
+              <>
+                <MeadowCanvas className="cm-layer" layer={CTA_LAYERS[0]} seed={71} colors={meadowColors} />
+                <MeadowCanvas className="cm-layer" layer={CTA_LAYERS[1]} seed={83} colors={meadowColors} />
+                <MeadowCanvas className="cm-layer" layer={CTA_LAYERS[2]} seed={97} colors={meadowColors} />
+              </>
+            )}
             <div className="cm-joincopy">
               <h2 className="cm-h2">Start with a 30-minute walkthrough</h2>
               <p>
