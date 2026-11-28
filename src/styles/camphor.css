@@ -839,10 +839,45 @@ textarea:focus-visible {
   align-items: start;
 }
 
+.cm-row-item h2,
 .cm-row-item h3 {
   font-size: clamp(20px, 2vw, 26px);
   font-weight: 500;
   color: var(--cm-fg);
+}
+
+.cm-table-wrap {
+  margin-top: clamp(44px, 5.5vw, 72px);
+  overflow-x: auto;
+}
+
+.cm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  text-align: left;
+}
+
+.cm-table th,
+.cm-table td {
+  padding: 16px 14px;
+  border-bottom: 1px solid var(--cm-line);
+  vertical-align: top;
+}
+
+.cm-table th {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--cm-fg-faint);
+}
+
+.cm-table td {
+  color: var(--cm-fg-soft);
+}
+
+.cm-table td:first-child {
+  color: var(--cm-fg);
+  font-weight: 500;
 }
 
 .cm-row-item p {

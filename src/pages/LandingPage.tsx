@@ -103,7 +103,7 @@ export function LandingPage({ theme, onNavigate }: LandingPageProps) {
       <section className="cm-sec cm-sec--tight" aria-label="Service model">
         <div className="cm-wrap cm-offer-grid">
           <div className="cm-bloom-panel">
-            <h3 className="cm-h3">A productised service, not a universal product</h3>
+            <h2 className="cm-h3">A productised service, not a universal product</h2>
             <Coneflower className="cm-flower" />
             <MeadowCanvas
               className="cm-cardmeadow"

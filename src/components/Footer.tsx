@@ -94,8 +94,8 @@ export function Footer({ onNavigate }: FooterProps) {
           camphor
         </div>
         <div className="cm-bar">
-          <span>{new Date().getFullYear()} camphor. All rights reserved.</span>
-          <span>Execution consulting for MSMEs and SMBs</span>
+          <span>2026 camphor. All rights reserved.</span>
+          <span>Updated November 28, 2026</span>
         </div>
       </div>
     </footer>

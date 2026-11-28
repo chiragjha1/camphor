@@ -1,0 +1,18 @@
+# camphor
+
+> Forward deployed engineer-led execution consulting for MSMEs, mid-market companies, and family-run businesses. Formerly known as crimson.
+
+## Overview
+Camphor embeds forward deployed engineers directly on the factory floor, warehouse, and office to find where cash, stock, and customer orders leak through WhatsApp, paper slips, and memory. Every engagement starts with a fixed-fee operations audit that ranks leakage points by rupee impact before deploying configured software modules in weeks.
+
+## Core Pages
+- [Home](https://camphor.me/): Overview of camphor, productised consulting model, module categories, and frequently asked questions.
+- [Process](https://camphor.me/process): Four-stage delivery model covering the on-site operations audit, rupee impact ranking, configured module deployment, and monthly retainer.
+- [Modules](https://camphor.me/modules): Pre-built operational modules across Cash and reconciliation (FundFlow), Inventory and warehouse (Stock Ledger), Sales and customer ops (Product Vault), and Data and decision intelligence (Proof Report).
+- [Proof and Client Zero](https://camphor.me/proof): Case study of three operational systems built inside JBB (manufacturing client zero) and owner-signed baseline reporting.
+- [Book a free 1-1 call](https://camphor.me/book): Schedule a 30-minute consultation with a forward deployed engineer.
+
+## Service Structure
+- Operations audit: Fixed-fee on-site walkthrough mapping formal and informal workflows and ranking leaks by rupee impact.
+- Configured module: Tailored operational system deployed for the highest-ranked leakage point in weeks.
+- Ongoing retainer: Monthly leakage report, adoption alerts, support, and quarterly expansion into the next ranked bottleneck.

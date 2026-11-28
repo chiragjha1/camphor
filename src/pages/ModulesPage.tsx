@@ -31,7 +31,7 @@ export function ModulesPage({ onNavigate }: ModulesPageProps) {
             {MODULE_CATEGORIES.map((mod) => (
               <article key={mod.id} className="cm-row-item">
                 <div>
-                  <h3>{mod.title}</h3>
+                  <h2>{mod.title}</h2>
                   <p className="cm-row-accent">{mod.systemName}</p>
                 </div>
                 <div>
@@ -43,6 +43,32 @@ export function ModulesPage({ onNavigate }: ModulesPageProps) {
                 </div>
               </article>
             ))}
+          </div>
+
+          <div className="cm-table-wrap">
+            <h2 className="cm-h2" style={{ marginBottom: "20px" }}>
+              Module comparison
+            </h2>
+            <table className="cm-table">
+              <thead>
+                <tr>
+                  <th scope="col">Category</th>
+                  <th scope="col">Module</th>
+                  <th scope="col">Replaces</th>
+                  <th scope="col">Operational outcome</th>
+                </tr>
+              </thead>
+              <tbody>
+                {MODULE_CATEGORIES.map((mod) => (
+                  <tr key={mod.id}>
+                    <td>{mod.title}</td>
+                    <td>{mod.systemName}</td>
+                    <td>{mod.replaces}</td>
+                    <td>{mod.outcome}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </section>

@@ -31,7 +31,7 @@ export function ProcessPage({ onNavigate }: ProcessPageProps) {
             {PROCESS_STEPS.map((step) => (
               <article key={step.title} className="cm-row-item">
                 <div>
-                  <h3>{step.title}</h3>
+                  <h2>{step.title}</h2>
                 </div>
                 <div>
                   <p>{step.summary}</p>

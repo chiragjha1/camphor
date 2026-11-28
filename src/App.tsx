@@ -7,8 +7,10 @@ import { ModulesPage } from "./pages/ModulesPage"
 import { ProofPage } from "./pages/ProofPage"
 import { BookCallPage } from "./pages/BookCallPage"
 import type { PageRoute } from "./data/camphorData"
+import { ROUTE_SEO } from "./data/seoData"
 
 function parsePathRoute(): PageRoute {
+  if (typeof window === "undefined") return "/"
   const path = window.location.pathname.replace(/\/+$/, "") || "/"
   if (path === "/process" || path === "/modules" || path === "/proof" || path === "/book") {
     return path
@@ -17,6 +19,7 @@ function parsePathRoute(): PageRoute {
 }
 
 function getInitialTheme(): "dark" | "light" {
+  if (typeof window === "undefined") return "dark"
   try {
     const saved = window.localStorage.getItem("camphor-theme")
     if (saved === "light" || saved === "dark") return saved
@@ -26,8 +29,8 @@ function getInitialTheme(): "dark" | "light" {
   return "dark"
 }
 
-export default function App() {
-  const [route, setRoute] = React.useState<PageRoute>(parsePathRoute)
+export default function App({ initialRoute }: { initialRoute?: PageRoute }) {
+  const [route, setRoute] = React.useState<PageRoute>(() => initialRoute ?? parsePathRoute())
   const [theme, setTheme] = React.useState<"dark" | "light">(getInitialTheme)
 
   React.useEffect(() => {
@@ -35,6 +38,15 @@ export default function App() {
     window.addEventListener("popstate", onPop)
     return () => window.removeEventListener("popstate", onPop)
   }, [])
+
+  React.useEffect(() => {
+    const seo = ROUTE_SEO[route]
+    document.title = seo.title
+    const descEl = document.querySelector('meta[name="description"]')
+    if (descEl) descEl.setAttribute("content", seo.description)
+    const canonEl = document.querySelector('link[rel="canonical"]')
+    if (canonEl) canonEl.setAttribute("href", seo.canonical)
+  }, [route])
 
   React.useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme)
