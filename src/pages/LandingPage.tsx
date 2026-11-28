@@ -165,7 +165,7 @@ export function LandingPage({ theme, onNavigate }: LandingPageProps) {
               <h3>{currentModule.systemName}</h3>
               <p>{currentModule.description}</p>
               <a
-                href="#/modules"
+                href="/modules"
                 className="cm-panel-link"
                 onClick={(e) => {
                   e.preventDefault()

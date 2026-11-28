@@ -11,7 +11,7 @@ export function Footer({ onNavigate }: FooterProps) {
         <div className="cm-footgrid">
           <div>
             <a
-              href="#/"
+              href="/"
               className="cm-brand"
               onClick={(e) => {
                 e.preventDefault()
@@ -29,7 +29,7 @@ export function Footer({ onNavigate }: FooterProps) {
             <ul>
               <li>
                 <a
-                  href="#/process"
+                  href="/process"
                   onClick={(e) => {
                     e.preventDefault()
                     onNavigate("/process")
@@ -40,7 +40,7 @@ export function Footer({ onNavigate }: FooterProps) {
               </li>
               <li>
                 <a
-                  href="#/modules"
+                  href="/modules"
                   onClick={(e) => {
                     e.preventDefault()
                     onNavigate("/modules")
@@ -51,7 +51,7 @@ export function Footer({ onNavigate }: FooterProps) {
               </li>
               <li>
                 <a
-                  href="#/proof"
+                  href="/proof"
                   onClick={(e) => {
                     e.preventDefault()
                     onNavigate("/proof")
@@ -67,7 +67,7 @@ export function Footer({ onNavigate }: FooterProps) {
             <ul>
               <li>
                 <a
-                  href="#/book"
+                  href="/book"
                   onClick={(e) => {
                     e.preventDefault()
                     onNavigate("/book")
@@ -78,7 +78,7 @@ export function Footer({ onNavigate }: FooterProps) {
               </li>
               <li>
                 <a
-                  href="#faq"
+                  href="/#faq"
                   onClick={(e) => {
                     e.preventDefault()
                     onNavigate("/", "faq")

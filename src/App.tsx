@@ -8,10 +8,10 @@ import { ProofPage } from "./pages/ProofPage"
 import { BookCallPage } from "./pages/BookCallPage"
 import type { PageRoute } from "./data/camphorData"
 
-function parseHashRoute(): PageRoute {
-  const raw = window.location.hash.replace(/^#/, "")
-  if (raw === "/process" || raw === "/modules" || raw === "/proof" || raw === "/book") {
-    return raw
+function parsePathRoute(): PageRoute {
+  const path = window.location.pathname.replace(/\/+$/, "") || "/"
+  if (path === "/process" || path === "/modules" || path === "/proof" || path === "/book") {
+    return path
   }
   return "/"
 }
@@ -27,13 +27,13 @@ function getInitialTheme(): "dark" | "light" {
 }
 
 export default function App() {
-  const [route, setRoute] = React.useState<PageRoute>(parseHashRoute)
+  const [route, setRoute] = React.useState<PageRoute>(parsePathRoute)
   const [theme, setTheme] = React.useState<"dark" | "light">(getInitialTheme)
 
   React.useEffect(() => {
-    const onHash = () => setRoute(parseHashRoute())
-    window.addEventListener("hashchange", onHash)
-    return () => window.removeEventListener("hashchange", onHash)
+    const onPop = () => setRoute(parsePathRoute())
+    window.addEventListener("popstate", onPop)
+    return () => window.removeEventListener("popstate", onPop)
   }, [])
 
   React.useEffect(() => {
@@ -49,7 +49,10 @@ export default function App() {
 
   const navigate = (next: PageRoute, hash?: string) => {
     setRoute(next)
-    window.location.hash = next
+    const targetUrl = hash ? next + "#" + hash : next
+    if (window.location.pathname + window.location.hash !== targetUrl) {
+      window.history.pushState(null, "", targetUrl)
+    }
     if (hash) {
       window.setTimeout(() => {
         document.getElementById(hash)?.scrollIntoView({ behavior: "smooth", block: "start" })

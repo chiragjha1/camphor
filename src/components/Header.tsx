@@ -31,14 +31,14 @@ export function Header({ route, theme, onToggleTheme, onNavigate }: HeaderProps)
     <header className="cm-nav" data-scrolled={scrolled || menuOpen ? "true" : "false"}>
       <div className="cm-wrap">
         <div className="cm-navin">
-          <a href="#/" className="cm-brand" onClick={(e) => go(e, "/")}>
+          <a href="/" className="cm-brand" onClick={(e) => go(e, "/")}>
             camphor
           </a>
           <nav className="cm-links" aria-label="Primary">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.route}
-                href={"#" + item.route}
+                href={item.route}
                 className="cm-link"
                 aria-current={route === item.route ? "page" : undefined}
                 onClick={(e) => go(e, item.route)}
@@ -56,7 +56,7 @@ export function Header({ route, theme, onToggleTheme, onNavigate }: HeaderProps)
             >
               {nextThemeLabel}
             </button>
-            <a href="#/book" className="cm-btn" onClick={(e) => go(e, "/book")}>
+            <a href="/book" className="cm-btn" onClick={(e) => go(e, "/book")}>
               Book a free 1-1 call
             </a>
             <button
@@ -75,7 +75,7 @@ export function Header({ route, theme, onToggleTheme, onNavigate }: HeaderProps)
           {NAV_ITEMS.map((item) => (
             <a
               key={item.route}
-              href={"#" + item.route}
+              href={item.route}
               aria-current={route === item.route ? "page" : undefined}
               tabIndex={menuOpen ? 0 : -1}
               onClick={(e) => go(e, item.route)}
@@ -84,7 +84,7 @@ export function Header({ route, theme, onToggleTheme, onNavigate }: HeaderProps)
             </a>
           ))}
           <a
-            href="#/book"
+            href="/book"
             aria-current={route === "/book" ? "page" : undefined}
             tabIndex={menuOpen ? 0 : -1}
             onClick={(e) => go(e, "/book")}
