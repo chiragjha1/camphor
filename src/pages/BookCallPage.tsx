@@ -1,5 +1,5 @@
 import * as React from "react"
-import { CALL_SLOTS } from "../data/camphorData"
+import { CALL_SLOTS, GOOGLE_SHEETS_WEBHOOK_URL } from "../data/camphorData"
 
 export function BookCallPage() {
   const [name, setName] = React.useState("")
@@ -9,16 +9,47 @@ export function BookCallPage() {
   const [preferredDay, setPreferredDay] = React.useState("")
   const [slot, setSlot] = React.useState(CALL_SLOTS[0])
   const [error, setError] = React.useState("")
+  const [submitting, setSubmitting] = React.useState(false)
   const [submitted, setSubmitted] = React.useState(false)
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!name.trim() || !company.trim() || !contact.trim()) {
       setError("Please enter your name, company name, and phone or email.")
       return
     }
+    if (!GOOGLE_SHEETS_WEBHOOK_URL) {
+      setError("Booking endpoint is not configured yet. Please add your Google Sheets Web App URL.")
+      return
+    }
+
     setError("")
-    setSubmitted(true)
+    setSubmitting(true)
+
+    try {
+      await fetch(GOOGLE_SHEETS_WEBHOOK_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8",
+        },
+        body: JSON.stringify({
+          timestamp: new Date().toISOString(),
+          name: name.trim(),
+          company: company.trim(),
+          contact: contact.trim(),
+          preferredDay,
+          slot,
+          focus,
+          sourceUrl: typeof window !== "undefined" ? window.location.href : "",
+        }),
+      })
+      setSubmitted(true)
+    } catch {
+      setError("Could not submit your request. Please try again.")
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -37,7 +68,7 @@ export function BookCallPage() {
           <div className="cm-form-panel">
             {submitted ? (
               <div className="cm-confirm" role="status">
-                <h3 className="cm-h3">Your 1-1 call request is recorded</h3>
+                <h2 className="cm-h3">Your 1-1 call request is recorded</h2>
                 <p className="cm-body" style={{ marginTop: "12px" }}>
                   Thank you, {name}. We have noted {company} for {preferredDay ? preferredDay + " at " : ""}{slot} regarding {focus.toLowerCase()}, and will reach out to {contact} shortly.
                 </p>
@@ -155,8 +186,13 @@ export function BookCallPage() {
 
                 {error ? <p className="cm-error">{error}</p> : null}
 
-                <button type="submit" className="cm-btn cm-btn--lg" style={{ width: "100%", marginTop: "8px" }}>
-                  Confirm free 1-1 call
+                <button
+                  type="submit"
+                  className="cm-btn cm-btn--lg"
+                  disabled={submitting}
+                  style={{ width: "100%", marginTop: "8px" }}
+                >
+                  {submitting ? "Sending..." : "Confirm free 1-1 call"}
                 </button>
               </form>
             )}

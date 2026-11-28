@@ -158,3 +158,7 @@ export const CALL_SLOTS = [
   "05:30 PM IST",
   "07:00 PM IST",
 ]
+
+// Paste your deployed Google Apps Script Web App URL here (or set VITE_GOOGLE_SHEETS_WEBHOOK_URL)
+export const GOOGLE_SHEETS_WEBHOOK_URL: string =
+  import.meta.env.VITE_GOOGLE_SHEETS_WEBHOOK_URL ?? ""
